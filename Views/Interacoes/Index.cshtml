@@ -1,0 +1,26 @@
+@model IEnumerable<Comunicacao_e_Assembleias.Models.Interacao>
+@{
+    ViewData["Title"] = "Interações";
+}
+<h2>Interações</h2>
+
+<form asp-action="Postar" method="post" class="mb-3">
+    <div class="input-group">
+        <input name="conteudo" class="form-control" placeholder="Escreva algo para todos..." />
+        <button class="btn btn-primary">Postar</button>
+    </div>
+</form>
+
+<div class="vstack gap-3">
+@foreach (var i in Model)
+{
+    <div class="card">
+        <div class="card-body">
+            <p class="mb-1"><strong>@(i.Autor?.NomeCompleto ?? i.Autor?.Email)</strong></p>
+            <p class="text-muted small">@i.CriadoEm.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+            <p>@i.Conteudo</p>
+            <a class="btn btn-outline-danger btn-sm" asp-action="Excluir" asp-route-id="@i.Id">Excluir</a>
+        </div>
+    </div>
+}
+</div>

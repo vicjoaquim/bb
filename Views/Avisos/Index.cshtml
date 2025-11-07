@@ -1,0 +1,33 @@
+@model IEnumerable<Comunicacao_e_Assembleias.Models.Aviso>
+@{
+    ViewData["Title"] = "Avisos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Avisos</h2>
+
+    @* Botão só para ADM e Síndico *@
+    @if (User.IsInRole("Administrador") || User.IsInRole("Sindico"))
+    {
+        <a class="btn btn-primary mb-3" asp-action="Criar">+ Novo aviso</a>
+    }
+</div>
+
+<div class="vstack gap-3">
+    @foreach (var a in Model)
+    {
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@a.Titulo</h5>
+                <p class="text-muted small mb-2">
+                    @a.CriadoEm.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · por @a.Autor?.NomeCompleto ?? @a.Autor?.Email
+                </p>
+                <p class="card-text">@a.Conteudo</p>
+                @if (User.IsInRole("Administrador") || User.IsInRole("Sindico"))
+                {
+                    <a class="btn btn-outline-danger btn-sm" asp-action="Excluir" asp-route-id="@a.Id">Excluir</a>
+                }
+            </div>
+        </div>
+    }
+</div>
